@@ -13,14 +13,6 @@ public abstract class BasePage {
         this.driver = driver;
         this.selenium = new SeleniumWrapper(driver);
     }
-
-    public String getCurrentUrl() {
-        return driver.getCurrentUrl();
-    }
-
-    public String getPageTitle() {
-        return driver.getTitle();
-    }
     
     // Implemented by child classes
     public abstract boolean isAt();

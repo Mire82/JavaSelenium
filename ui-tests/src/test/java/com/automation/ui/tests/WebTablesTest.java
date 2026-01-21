@@ -9,34 +9,31 @@ import org.testng.annotations.Test;
 public class WebTablesTest extends BaseTest {
 
     @Test(description = "Verify web tables page loads successfully")
-    public void testSuccessfulLogin() {
-        logger.info("Starting test: testSuccessfulLogin");
-        // Navigate to webtables page
+    public void testSuccessfulLoad() {
+        logger.debug("Starting test: testSuccessfulLoad");
         WebTablesPage webTablesPage = new WebTablesPage(driver);
+        // Navigate to page
         navigateTo("/webtables");
-        // Verify location & presence of the table
         Assert.assertTrue(webTablesPage.isAt(), "Not on web tables page");
         Assert.assertTrue(webTablesPage.isTableDisplayed(), "Table not displayed");
     }
 
-    @Test(description = "Verify search functionality in webtable")
-    public void testInvalidLogin() {
-        logger.info("Starting test: testInvalidLogin");
-        // Navigate to webtables page
+    @Test(description = "Verify table data")
+    public void testCheckTableData() {
+        logger.debug("Starting test: testCheckTableData");
         WebTablesPage webTablesPage = new WebTablesPage(driver);
+        // Navigate to page
         navigateTo("/webtables");
-
         webTablesPage.searchFor("Cierra");
         Assert.assertTrue(webTablesPage.isSearchResultVisible("Cierra"), "Search result not found");
     }
 
     @Test(description = "Add a record")
     public void testAddRecord() {
-        logger.info("Starting test: testAddRecord");
-        // Navigate to webtables page
+        logger.debug("Starting test: testAddRecord");
         WebTablesPage webTablesPage = new WebTablesPage(driver);
+        // Navigate to page
         navigateTo("/webtables");
-        // Verify location & presence of the table
         Assert.assertTrue(webTablesPage.isAt(), "Not on web tables page");
         Assert.assertTrue(webTablesPage.isTableDisplayed(), "Table not displayed");
         // Add a record
@@ -58,13 +55,14 @@ public class WebTablesTest extends BaseTest {
 
     @Test(description = "Edit records")
     public void testEditRecord() {
-        logger.info("Starting test: testEditRecord");
+        logger.debug("Starting test: testEditRecord");
         WebTablesPage webTablesPage = new WebTablesPage(driver);
+        // Navigate to page
         navigateTo("/webtables");
         Assert.assertTrue(webTablesPage.isAt(), "Not on web tables page");
         Assert.assertTrue(webTablesPage.isTableDisplayed(), "Table not displayed");
 
-        logger.info("Edit single field - age");
+        logger.debug("Edit single field - age");
         webTablesPage.clickFunctionByFirstName("Cierra", "edit");
         Assert.assertTrue(webTablesPage.isRegistrationFormPresent(), "Registration form not displayed");
         // Edit only age - clean single parameter call
@@ -74,7 +72,7 @@ public class WebTablesTest extends BaseTest {
         Assert.assertTrue(webTablesPage.isTableDisplayed(), "Table is not displayed");
         Assert.assertTrue(webTablesPage.searchTableByFirstName("Cierra"), "User is not present");
 
-        logger.info("Edit multiple fields - age, salary, department");
+        logger.debug("Edit multiple fields - age, salary, department");
         webTablesPage.clickFunctionByFirstName("Alden", "edit");
         // Edit multiple fields
         webTablesPage.editRegistrationForm(
@@ -87,7 +85,7 @@ public class WebTablesTest extends BaseTest {
         Assert.assertTrue(webTablesPage.isTableDisplayed(), "Table is not displayed");
         Assert.assertTrue(webTablesPage.searchTableByFirstName("Alden"), "User is not present");
 
-        logger.info("Edit all fields");
+        logger.debug("Edit all fields");
         webTablesPage.clickFunctionByFirstName("Cierra", "edit");
         // Edit all fields
         webTablesPage.editRegistrationForm(
@@ -107,8 +105,9 @@ public class WebTablesTest extends BaseTest {
 
     @Test(description = "Delete a record")
     public void testDeleteRecord() {
-        logger.info("Starting test: testDeleteRecord");
+        logger.debug("Starting test: testDeleteRecord");
         WebTablesPage webTablesPage = new WebTablesPage(driver);
+        // Navigate to page
         navigateTo("/webtables");
         Assert.assertTrue(webTablesPage.isAt(), "Not on web tables page");
         Assert.assertTrue(webTablesPage.isTableDisplayed(), "Table not displayed");

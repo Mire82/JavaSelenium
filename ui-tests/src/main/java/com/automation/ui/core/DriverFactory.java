@@ -24,7 +24,7 @@ public class DriverFactory {
     private static WebDriver createDriver(String browser) {
         WebDriver driver;
         
-        logger.info("Creating WebDriver for browser: {}", browser);
+        logger.debug("Creating WebDriver for browser: {}", browser);
         
         switch (browser.toLowerCase()) {
             case "chrome":
@@ -65,7 +65,7 @@ public class DriverFactory {
     
     public static void quitDriver() {
         if (driverThreadLocal.get() != null) {
-            logger.info("Quitting WebDriver");
+            logger.debug("Quitting WebDriver");
             driverThreadLocal.get().quit();
             driverThreadLocal.remove();
         }

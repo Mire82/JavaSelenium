@@ -17,21 +17,21 @@ public class BaseTest {
     
     @BeforeMethod
     public void setUp() {
-        logger.info("Setting up test");
+        logger.debug("Setting up test");
         driver = DriverFactory.getDriver();
         baseUrl = ConfigReader.getBaseUrl();
-        logger.info("Base URL: {}", baseUrl);
+        logger.debug("Base URL: {}", baseUrl);
     }
     
     @AfterMethod
     public void tearDown() {
-        logger.info("Tearing down test");
+        logger.debug("Tearing down test");
         DriverFactory.quitDriver();
     }
 
     protected void navigateTo(String path) {
         String url = baseUrl + path;
-        logger.info("Navigating to: {}", url);
+        logger.debug("Navigating to: {}", url);
         driver.get(url);
     }
 }

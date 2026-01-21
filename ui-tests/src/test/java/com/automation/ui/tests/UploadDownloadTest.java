@@ -6,16 +6,27 @@ import org.testng.Assert;
 import org.testng.annotations.Test;
 
 public class UploadDownloadTest extends BaseTest {
-    @Test
-    public void uploadDownloadTest() throws InterruptedException {  }
     @Test(description = "Verify upload/download page loads successfully")
-    public void testEmptyCredentials() {
-        logger.info("Starting test: testEmptyCredentials");
-
+    public void verifyUploadDownloadPageLoadsSuccessfully() {
         UploadDownloadPage uploadDownloadPage = new UploadDownloadPage(driver);
         navigateTo("/upload-download");
 
         Assert.assertTrue(uploadDownloadPage.isAt(), "Not on upload/download page");
         Assert.assertTrue(uploadDownloadPage.isDownloadButtonDisplayed(), "Download button not displayed");
+    }
+
+    @Test(description = "Download file")
+    public void verifyDownloadFile() {
+        UploadDownloadPage uploadDownloadPage = new UploadDownloadPage(driver);
+        navigateTo("/upload-download");
+
+        Assert.assertTrue(uploadDownloadPage.isDownloadButtonDisplayed(), "Download button not displayed");
+        // Download the file
+        uploadDownloadPage.downloadFile();
+        Assert.assertTrue(uploadDownloadPage.waitForFileDownload("sampleFile.jpeg"), "File not downloaded");
+        Assert.assertTrue(uploadDownloadPage.isFileDownloaded("sampleFile.jpeg"), "File not present in Downloads");
+        // Cleanup
+        uploadDownloadPage.deleteDownloadedFile("sampleFile.jpeg");
+        Assert.assertFalse(uploadDownloadPage.isFileDownloaded("sampleFile.jpeg"), "File present in Downloads");
     }
 }

@@ -6,6 +6,10 @@
         </encoder>
     </appender>
 
+    <!-- Suppress Selenium CDP warnings for newer Chrome versions -->
+    <logger name="org.openqa.selenium.devtools" level="ERROR" />
+    <logger name="org.openqa.selenium.remote.http" level="WARN" />
+    
     <root level="INFO">
         <appender-ref ref="STDOUT" />
     </root>

@@ -50,6 +50,8 @@ public class DriverFactory {
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-popup-blocking");
+        options.addArguments("--disable-blink-features=AutomationControlled");
+        options.setExperimentalOption("excludeSwitches", new String[]{"enable-logging"});
         return new ChromeDriver(options);
     }
     
@@ -60,6 +62,9 @@ public class DriverFactory {
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--disable-gpu");
         options.addArguments("--window-size=1920,1080");
+        options.addArguments("--disable-blink-features=AutomationControlled");
+        options.setExperimentalOption("excludeSwitches", new String[]{"enable-logging"});
+        options.setExperimentalOption("useAutomationExtension", false);
         return new ChromeDriver(options);
     }
     

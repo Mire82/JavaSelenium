@@ -65,7 +65,7 @@ public class SeleniumWrapper {
             WebElement element = driver.findElement(locator);
             return element.isDisplayed();
         } catch (NoSuchElementException e) {
-            logger.info("Element not found: {}", locator);
+            logger.debug("Element not found: {}", locator);
             return false;
         } catch (Exception e) {
             logger.error("Error checking element visibility: {}", locator, e);

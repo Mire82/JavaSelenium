@@ -28,21 +28,6 @@ public class ApiHelper {
         response.then().body(fieldPath, equalTo(expectedValue));
     }
 
-    public static void validateResponseTime(Response response, long maxTimeInMs) {
-        long responseTime = response.getTime();
-        logger.info("Validating response time. Actual: {}ms, Max: {}ms", responseTime, maxTimeInMs);
-        assertTrue(responseTime < maxTimeInMs, 
-                  String.format("Response time %dms exceeded maximum %dms", responseTime, maxTimeInMs));
-    }
-
-    public static void validateContentType(Response response, String expectedContentType) {
-        String actualContentType = response.getContentType();
-        logger.info("Validating content type. Expected: {}, Actual: {}", 
-                    expectedContentType, actualContentType);
-        assertTrue(actualContentType.contains(expectedContentType), 
-                  "Content type mismatch");
-    }
-
     public static <T> T extractField(Response response, String fieldPath, Class<T> type) {
         logger.info("Extracting field: {}", fieldPath);
         return response.jsonPath().getObject(fieldPath, type);

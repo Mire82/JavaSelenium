@@ -72,7 +72,7 @@ public class UserApiTest extends ApiTestBase {
         String userID = createdUser.getId();
         String newusername = createdUser.getUsername();
         logger.info("Created user with ID: {}", userID);
-        logger.info("Created user with usrnm: {}", username);
+        logger.info("Created user with usrnm: {}", newusername);
         logger.info("Created user with pass: {}", password);
         // Generate token
         Response newresponse = restClient.post("/Account/v1/GenerateToken", newUser);

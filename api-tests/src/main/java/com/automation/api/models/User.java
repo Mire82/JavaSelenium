@@ -34,7 +34,7 @@ public class User {
     public String getUsername() {
         return userName;
     }
-    
+
     public String getPassword() {
         return password;
     }

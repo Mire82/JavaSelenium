@@ -15,15 +15,17 @@ JavaSelenium/
 │   │       │   └── DriverFactory.java      # WebDriver factory
 │   │       ├── pages/          # Page Object classes
 │   │       │   ├── BasePage.java
-│   │       │   └── LoginPage.java
+│   │       │   ├── WebTablesPage.java
+│   │       │   └── UploadDownloadPage.java
 │   │       └── utils/          # Utility classes
 │   │           └── ConfigReader.java
 │   └── src/test/java/
 │       └── com/automation/ui/
 │           ├── base/           # Test base classes
-│           │   └── TestBase.java
+│           │   └── BaseTest.java
 │           └── tests/          # Test classes
-│               └── LoginTest.java
+│               ├── WebTablesTest.java
+│               └── UploadDownloadTest.java
 │
 └── api-tests/                  # API Test Module (REST Assured)
     ├── src/main/java/
@@ -33,7 +35,10 @@ JavaSelenium/
     │       ├── config/         # API configuration
     │       │   └── ApiConfig.java
     │       ├── models/         # POJO models
-    │       │   └── User.java
+    │       │   ├── User.java
+    │       │   ├── ISBN.java
+    │       │   ├── AddBookRequest.java
+    │       │   └── ReplaceBookRequest.java
     │       └── utils/          # Utility classes
     │           └── ApiHelper.java
     └── src/test/java/
@@ -41,14 +46,15 @@ JavaSelenium/
             ├── base/           # Test base classes
             │   └── ApiTestBase.java
             └── tests/          # Test classes
-                └── UserApiTest.java
+                ├── UserApiTest.java
+                └── BookStoreApiTest.java
 ```
 
 ## Technologies
 
 ### UI Tests Module
 - **Java 11**
-- **Selenium WebDriver 4.16.1**
+- **Selenium WebDriver 4.27.0**
 - **TestNG 7.8.0**
 - **SLF4J + Logback** for logging
 
@@ -80,14 +86,21 @@ mvn clean install
 
 ## Running Tests
 
+> **Note:** UI tests run in **headless mode by default** for CI/CD compatibility.
+
 ### Run All Tests
 ```bash
 mvn clean test
 ```
 
-### Run UI Tests Only
+### Run UI Tests Only (Headless)
 ```bash
 mvn clean test -pl ui-tests
+```
+
+### Run UI Tests with Visible Browser
+```bash
+mvn clean test -pl ui-tests -Dbrowser=chrome
 ```
 
 ### Run API Tests Only
@@ -95,11 +108,16 @@ mvn clean test -pl ui-tests
 mvn clean test -pl api-tests
 ```
 
-### Run with Specific Browser (UI Tests)
+### Run Individual Test
 ```bash
-mvn clean test -pl ui-tests -Dbrowser=chrome
-mvn clean test -pl ui-tests -Dbrowser=firefox
-mvn clean test -pl ui-tests -Dbrowser=chrome-headless
+# UI test
+mvn clean test -pl ui-tests -Dtest=WebTablesTest
+
+# API test
+mvn clean test -pl api-tests -Dtest=UserApiTest
+
+# Specific test method
+mvn clean test -pl ui-tests -Dtest=WebTablesTest#testAddRecord
 ```
 
 ### Run with Custom API URL
@@ -161,6 +179,7 @@ Provides methods for all HTTP operations:
 - `addQueryParam(String key, String value)` - Add query params
 - `setAuthToken(String token)` - Bearer authentication
 - `setBasicAuth(String username, String password)` - Basic auth
+- `reset()` - Clear request state (headers, params, etc.)
 
 ### ApiConfig
 - Centralized base URI configuration
@@ -179,8 +198,8 @@ Utility methods for validations:
 ### Configuration
 Edit `api-tests/src/test/resources/api-config.properties`:
 ```properties
-api.base.uri=https://jsonplaceholder.typicode.com
-api.timeout=30
+api.base.uri=https://demoqa.com
+api.timeout=10
 api.auth.token=
 ```
 
@@ -188,12 +207,13 @@ api.auth.token=
 
 ### UI Test Example
 ```java
-public class MyTest extends TestBase {
+public class MyTest extends BaseTest {
     
-    @Test
+    @Test(description = "Verify something works")
     public void testSomething() {
+        logger.info("Starting test: testSomething");
         MyPage page = new MyPage(driver);
-        driver.get("https://example.com");
+        navigateTo("/page");
         
         page.performAction();
         
@@ -206,12 +226,27 @@ public class MyTest extends TestBase {
 ```java
 public class MyApiTest extends ApiTestBase {
     
-    @Test
+    @Test(description = "Verify GET endpoint returns data")
     public void testGetEndpoint() {
+        logger.info("Starting test: testGetEndpoint");
+        
         Response response = restClient.get("/endpoint");
         
         ApiHelper.validateStatusCode(response, 200);
+        ApiHelper.validateJsonResponse(response);
         ApiHelper.validateFieldExists(response, "data");
+    }
+    
+    @Test(description = "Verify POST with authentication")
+    public void testPostWithAuth() {
+        User user = new User("username", "password");
+        
+        Response response = restClient
+            .setAuthToken("your-token")
+            .post("/endpoint", user);
+        
+        ApiHelper.validateStatusCode(response, 201);
+        restClient.reset(); // Clean state for next request
     }
 }
 ```
@@ -230,7 +265,8 @@ public class MyApiTest extends ApiTestBase {
 2. Validate status codes and response structure
 3. Use ApiHelper for common validations
 4. Keep API endpoints in configuration
-5. Reset RestClient after tests with query params
+5. Call `restClient.reset()` between requests that need clean state
+6. Use `@JsonProperty` and `@JsonAlias` annotations for field mapping
 
 ## Logging
 
@@ -248,14 +284,31 @@ TestNG generates HTML reports in:
 ## Troubleshooting
 
 ### WebDriver Issues
-- Ensure browser drivers are compatible with browser version
-- Selenium 4.x includes WebDriver Manager
-- Check browser path if using custom installation
+- Selenium 4.27.0 includes automatic WebDriver Manager - no manual setup needed
+- Chrome 143+ is supported
+- CDP warnings have been suppressed via logging configuration
+- If tests fail in headless mode, try with visible browser: `-Dbrowser=chrome`
 
 ### API Test Failures
-- Verify API base URL is accessible
+- Verify API base URL is accessible (default: https://demoqa.com)
 - Check authentication tokens if required
 - Validate request/response payload formats
+- Ensure `restClient.reset()` is called between requests that need clean state
+- Check JSON field mapping with `@JsonProperty` annotations
+
+## Framework Improvements
+
+### Recent Updates
+- ✅ **Headless Mode by Default**: UI tests run headless for CI/CD compatibility
+- ✅ **RestClient.reset()**: Proper state management between API requests
+- ✅ **Selenium 4.27.0**: Updated to latest version with Chrome 143 support
+- ✅ **CDP Warnings Suppressed**: Clean test output without Chrome DevTools warnings
+- ✅ **Test Isolation**: `@AfterMethod` cleanup prevents test interdependence
+- ✅ **Enhanced Models**: POJO classes with `@JsonProperty` and `@JsonAlias` for flexible JSON mapping
+
+### Additional Resources
+- See `WARP.md` for detailed framework architecture and patterns
+- See `PROJECT_ANALYSIS.md` for comprehensive code quality analysis
 
 ## Contributing
 

@@ -1,87 +1,60 @@
 package com.automation.api.models;
 
+import com.automation.api.utils.ApiHelper;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
-/**
- * POJO model for User entity
- */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class User {
+
+    @JsonProperty("userID")
+    private String id;
     
-    private Integer id;
-    private String name;
-    private String username;
-    private String email;
-    private String phone;
-    private String website;
+    @JsonProperty("userName")
+    private String userName;
+    
+    @JsonProperty("password")
+    private String password;
     
     // Constructors
     public User() {}
     
-    public User(String name, String username, String email) {
-        this.name = name;
-        this.username = username;
-        this.email = email;
+    public User(String username, String password) {
+        this.userName = username;
+        this.password = password;
     }
     
     // Getters and Setters
-    public Integer getId() {
+    public String getId() {
         return id;
     }
-    
-    public void setId(Integer id) {
+
+    public void setId(String id) {
         this.id = id;
     }
     
-    public String getName() {
-        return name;
-    }
-    
-    public void setName(String name) {
-        this.name = name;
-    }
-    
     public String getUsername() {
-        return username;
+        return userName;
     }
     
     public void setUsername(String username) {
-        this.username = username;
+        this.userName = username;
     }
     
-    public String getEmail() {
-        return email;
+    public String getPassword() {
+        return password;
     }
     
-    public void setEmail(String email) {
-        this.email = email;
-    }
-    
-    public String getPhone() {
-        return phone;
-    }
-    
-    public void setPhone(String phone) {
-        this.phone = phone;
-    }
-    
-    public String getWebsite() {
-        return website;
-    }
-    
-    public void setWebsite(String website) {
-        this.website = website;
+    public void setPassword(String password) {
+        this.password = password;
     }
     
     @Override
     public String toString() {
         return "User{" +
                 "id=" + id +
-                ", name='" + name + '\'' +
-                ", username='" + username + '\'' +
-                ", email='" + email + '\'' +
-                ", phone='" + phone + '\'' +
-                ", website='" + website + '\'' +
+                ", username='" + userName + '\'' +
+                ", password='" + password + '\'' +
                 '}';
     }
 }

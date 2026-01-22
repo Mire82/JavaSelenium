@@ -23,9 +23,10 @@ public class ApiHelper {
         response.then().body(fieldPath, notNullValue());
     }
 
-    public static void validateFieldValue(Response response, String fieldPath, Object expectedValue) {
+    public static boolean validateFieldValue(Response response, String fieldPath, Object expectedValue) {
         logger.info("Validating field '{}' has value: {}", fieldPath, expectedValue);
         response.then().body(fieldPath, equalTo(expectedValue));
+        return true;
     }
 
     public static <T> T extractField(Response response, String fieldPath, Class<T> type) {
@@ -39,9 +40,9 @@ public class ApiHelper {
     }
 
     public static void validateJsonResponse(Response response) {
-        logger.info("Validating JSON response");
+        logger.info("Validating Content Type for JSON in the response");
         assertTrue(response.getContentType().contains("json"), 
-                  "Response is not JSON");
+                  "Content Type of the response is not JSON");
     }
 
     public static void validateArraySize(Response response, String arrayPath, int expectedSize) {

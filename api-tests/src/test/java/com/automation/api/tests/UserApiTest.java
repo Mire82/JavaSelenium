@@ -4,14 +4,10 @@ import com.automation.api.base.ApiTestBase;
 import com.automation.api.models.User;
 import com.automation.api.utils.ApiHelper;
 import io.restassured.response.Response;
+import org.testng.Assert;
 import org.testng.annotations.Test;
 
-import static org.testng.Assert.*;
 
-/**
- * Example API tests for User endpoints
- * Using JSONPlaceholder API for demonstration
- */
 public class UserApiTest extends ApiTestBase {
 
     @Test(description = "Verify POST request creates new user")
@@ -35,8 +31,8 @@ public class UserApiTest extends ApiTestBase {
         // Extract created user
         User createdUser = response.as(User.class);
         String createduser = createdUser.getUsername();
-        assertNotNull(createdUser.getId(), "Created user should have an ID");
-        assertEquals(createduser, username, "Username mismatch");
+        Assert.assertNotNull(createdUser.getId(), "Created user should have an ID");
+        Assert.assertEquals(createduser, username, "Username mismatch");
         logger.info("Created user with ID: {}", createdUser.getId());
     }
 
@@ -91,7 +87,7 @@ public class UserApiTest extends ApiTestBase {
     @Test(description = "Verify POST request checks user for authorization")
     public void testVerifyUser() {
         logger.info("Starting test: testVerifyUser");
-        // 1. Define user
+        // 1st case: Define user
         String username = "TestApi_" + System.currentTimeMillis();
         String password = "ApiTest@Capcade4";
         User user = new User(username, password);
@@ -102,7 +98,7 @@ public class UserApiTest extends ApiTestBase {
         ApiHelper.validateFieldValue(authResponse1, "code", "1207");
         ApiHelper.validateFieldValue(authResponse1, "message", "User not found!");
 
-        // Create the user
+        // 2nd case: Create the user
         Response userResponse = restClient.post("/Account/v1/User", user);
         ApiHelper.validateStatusCode(userResponse, 201);
         // Check authorization
@@ -111,7 +107,7 @@ public class UserApiTest extends ApiTestBase {
         ApiHelper.validateJsonResponse(authResponse2);
         ApiHelper.validateAuthorization(authResponse2, false);
 
-        // Authorize the user
+        // 3rd case: Authorize the user
         Response response = restClient.post("/Account/v1/GenerateToken", user);
         ApiHelper.validateStatusCode(response, 200);
         // Check authorization
@@ -122,40 +118,34 @@ public class UserApiTest extends ApiTestBase {
     }
 
 
-    @Test(description = "Verify GET request retrieves user by ID")
+    @Test(description = "Verify GET request retrieves user data by ID")
     public void testGetUserById() {
         logger.info("Starting test: testGetUserById");
+        // Prepare user data
+        String username = "TestApi_" + System.currentTimeMillis();
+        String password = "ApiTest@Capcade5";
+        User user = new User(username, password);
 
-        // Execute GET request
-        Response response = restClient.get("/user/35bfd0c6-fc18-4a45-ad6c-a0210d2b528a");
-        ApiHelper.logResponse(response);
-        // Validate response
-        ApiHelper.validateStatusCode(response, 200);
-        ApiHelper.validateJsonResponse(response);
-        ApiHelper.validateFieldExists(response, "id");
-        ApiHelper.validateFieldExists(response, "name");
-        ApiHelper.validateFieldExists(response, "email");
+        Response response = restClient.post("/Account/v1/User", user);
+        ApiHelper.validateStatusCode(response, 201);
+        String userID = response.as(User.class).getId();
 
-        // Extract and validate user data
-        User user = response.as(User.class);
-        assertNotNull(user.getId(), "User ID should not be null");
-        assertNotNull(user.getUsername(), "User name should not be null");
-        assertNotNull(user.getPassword(), "User password should not be null");
+        Response tokenresponse = restClient.post("/Account/v1/GenerateToken", user);
+        ApiHelper.validateStatusCode(tokenresponse, 200);
+        String token = ApiHelper.extractFieldAsString(tokenresponse, "token");
 
-        logger.info("Retrieved user: {}", user);
-    }
-    
-    @Test(description = "Verify 404 status for non-existent user")
-    public void testGetNonExistentUser() {
-        logger.info("Starting test: testGetNonExistentUser");
-        
-        // Fetch non-existent user
-        Response response = restClient.get("/users/999999");
-        
-        // Validate response - JSONPlaceholder returns empty object with 200
-        // In real scenarios, this would typically be 404
-        ApiHelper.validateStatusCode(response, 200);
-        
-        logger.info("Handled non-existent user request");
+        // Fetch the existing user
+        Response userResponse = restClient
+                .setAuthToken(token)
+                .get("/Account/v1/User/" + userID);
+        ApiHelper.validateStatusCode(userResponse, 200);
+        ApiHelper.validateFieldExists(userResponse, "username");
+        ApiHelper.validateFieldExists(userResponse, "books");
+
+        // Fetch a nonexisting user
+        Response nUserResponse = restClient
+                .setAuthToken(token)
+                .get("/Account/v1/User/35bfd0c6-fc18-4a45-ad6c-a0210d2b528a");
+        ApiHelper.validateStatusCode(nUserResponse, 400);
     }
 }

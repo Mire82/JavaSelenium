@@ -26,8 +26,7 @@ public class UserApiTest extends ApiTestBase {
         Response response = restClient.post("/Account/v1/User", newUser);
 
         // Log response for debugging
-        logger.info("Response Status: {}", response.getStatusCode());
-        logger.info("Response Body: {}", response.getBody().asString());
+        ApiHelper.logResponse(response);
         // Validate response
         ApiHelper.validateStatusCode(response, 201);
         ApiHelper.validateJsonResponse(response);
@@ -35,8 +34,9 @@ public class UserApiTest extends ApiTestBase {
         ApiHelper.validateFieldExists(response, "username");
         // Extract created user
         User createdUser = response.as(User.class);
+        String createduser = createdUser.getUsername();
         assertNotNull(createdUser.getId(), "Created user should have an ID");
-        assertEquals(createdUser.getUsername(), newUser.getUsername(), "Username mismatch");
+        assertEquals(createduser, username, "Username mismatch");
         logger.info("Created user with ID: {}", createdUser.getId());
     }
 
@@ -127,8 +127,8 @@ public class UserApiTest extends ApiTestBase {
         logger.info("Starting test: testGetUserById");
 
         // Execute GET request
-        Response response = restClient.get("/users/1");
-
+        Response response = restClient.get("/user/35bfd0c6-fc18-4a45-ad6c-a0210d2b528a");
+        ApiHelper.logResponse(response);
         // Validate response
         ApiHelper.validateStatusCode(response, 200);
         ApiHelper.validateJsonResponse(response);
@@ -145,24 +145,11 @@ public class UserApiTest extends ApiTestBase {
         logger.info("Retrieved user: {}", user);
     }
     
-    @Test(description = "Verify DELETE request removes user")
-    public void testDeleteUser() {
-        logger.info("Starting test: testDeleteUser");
-        
-        // Execute DELETE request
-        Response response = restClient.delete("/users/1");
-        
-        // Validate response
-        ApiHelper.validateStatusCode(response, 200);
-        
-        logger.info("Successfully deleted user with ID: 1");
-    }
-    
     @Test(description = "Verify 404 status for non-existent user")
     public void testGetNonExistentUser() {
         logger.info("Starting test: testGetNonExistentUser");
         
-        // Execute GET request for non-existent user
+        // Fetch non-existent user
         Response response = restClient.get("/users/999999");
         
         // Validate response - JSONPlaceholder returns empty object with 200

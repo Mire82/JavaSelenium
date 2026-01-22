@@ -1,5 +1,6 @@
 package com.automation.api.models;
 
+import com.fasterxml.jackson.annotation.JsonAlias;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
@@ -7,9 +8,11 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 public class User {
 
     @JsonProperty("userID")
+    @JsonAlias("userId")
     private String id;
     
     @JsonProperty("userName")
+    @JsonAlias("username")
     private String userName;
     
     @JsonProperty("password")

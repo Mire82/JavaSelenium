@@ -24,7 +24,7 @@ public class DriverFactory {
     private static WebDriver createDriver(String browser) {
         WebDriver driver;
         
-        logger.info("Creating WebDriver for browser: {}", browser);
+        logger.debug("Creating WebDriver for browser: {}", browser);
         
         switch (browser.toLowerCase()) {
             case "chrome":
@@ -50,6 +50,8 @@ public class DriverFactory {
         options.addArguments("--start-maximized");
         options.addArguments("--disable-notifications");
         options.addArguments("--disable-popup-blocking");
+        options.addArguments("--disable-blink-features=AutomationControlled");
+        options.setExperimentalOption("excludeSwitches", new String[]{"enable-logging"});
         return new ChromeDriver(options);
     }
     
@@ -60,12 +62,15 @@ public class DriverFactory {
         options.addArguments("--disable-dev-shm-usage");
         options.addArguments("--disable-gpu");
         options.addArguments("--window-size=1920,1080");
+        options.addArguments("--disable-blink-features=AutomationControlled");
+        options.setExperimentalOption("excludeSwitches", new String[]{"enable-logging"});
+        options.setExperimentalOption("useAutomationExtension", false);
         return new ChromeDriver(options);
     }
     
     public static void quitDriver() {
         if (driverThreadLocal.get() != null) {
-            logger.info("Quitting WebDriver");
+            logger.debug("Quitting WebDriver");
             driverThreadLocal.get().quit();
             driverThreadLocal.remove();
         }

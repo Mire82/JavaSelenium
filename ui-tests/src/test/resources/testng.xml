@@ -4,6 +4,7 @@
     <test name="UI Tests" preserve-order="true">
         <classes>
             <class name="com.automation.ui.tests.WebTablesTest"/>
+            <class name="com.automation.ui.tests.UploadDownloadTest"/>
         </classes>
     </test>
 </suite>

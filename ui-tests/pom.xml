@@ -47,6 +47,11 @@
                     <suiteXmlFiles>
                         <suiteXmlFile>src/test/resources/testng.xml</suiteXmlFile>
                     </suiteXmlFiles>
+                    <systemPropertyVariables>
+                        <!-- Suppress Selenium CDP warnings for newer Chrome versions -->
+                        <selenium.manager.logging>false</selenium.manager.logging>
+                    </systemPropertyVariables>
+                    <argLine>-Djava.util.logging.config.file=src/test/resources/logging.properties</argLine>
                 </configuration>
             </plugin>
         </plugins>

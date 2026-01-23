@@ -12,9 +12,6 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.util.Properties;
 
-/**
- * Centralized API configuration and specifications
- */
 public class ApiConfig {
     
     private static Properties properties;
@@ -41,33 +38,21 @@ public class ApiConfig {
         RestAssured.baseURI = getBaseUri();
         RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
     }
-    
-    /**
-     * Get base URI for API
-     */
+
     public static String getBaseUri() {
         return System.getProperty("api.base.uri", 
-               properties.getProperty("api.base.uri", "https://jsonplaceholder.typicode.com"));
+               properties.getProperty("api.base.uri", "https://demoqa.com"));
     }
-    
-    /**
-     * Get API timeout
-     */
+
     public static int getTimeout() {
         return Integer.parseInt(properties.getProperty("api.timeout", "30"));
     }
-    
-    /**
-     * Get authentication token
-     */
+
     public static String getAuthToken() {
         return System.getProperty("api.auth.token", 
                properties.getProperty("api.auth.token", ""));
     }
-    
-    /**
-     * Create default request specification
-     */
+
     public static RequestSpecification getDefaultRequestSpec() {
         return new RequestSpecBuilder()
             .setBaseUri(getBaseUri())
@@ -76,19 +61,13 @@ public class ApiConfig {
             .log(LogDetail.ALL)
             .build();
     }
-    
-    /**
-     * Create default response specification
-     */
+
     public static ResponseSpecification getDefaultResponseSpec() {
         return new ResponseSpecBuilder()
             .log(LogDetail.ALL)
             .build();
     }
-    
-    /**
-     * Create authenticated request specification
-     */
+
     public static RequestSpecification getAuthenticatedRequestSpec() {
         String token = getAuthToken();
         RequestSpecBuilder builder = new RequestSpecBuilder()

@@ -4,6 +4,7 @@
     <test name="User API Tests" preserve-order="true">
         <classes>
             <class name="com.automation.api.tests.UserApiTest"/>
+            <class name="com.automation.api.tests.BookStoreApiTest"/>
         </classes>
     </test>
 </suite>

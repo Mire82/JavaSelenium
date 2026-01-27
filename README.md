@@ -306,10 +306,6 @@ TestNG generates HTML reports in:
 - ✅ **Test Isolation**: `@AfterMethod` cleanup prevents test interdependence
 - ✅ **Enhanced Models**: POJO classes with `@JsonProperty` and `@JsonAlias` for flexible JSON mapping
 
-### Additional Resources
-- See `WARP.md` for detailed framework architecture and patterns
-- See `PROJECT_ANALYSIS.md` for comprehensive code quality analysis
-
 ## Contributing
 
 1. Follow existing code structure

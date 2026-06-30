@@ -26,7 +26,7 @@
         <selenium.version>4.27.0</selenium.version>
         <testng.version>7.8.0</testng.version>
         <rest-assured.version>5.4.0</rest-assured.version>
-        <jackson.version>2.16.0</jackson.version>
+        <jackson.version>2.22.0</jackson.version>
         <slf4j.version>2.0.9</slf4j.version>
         <logback.version>1.4.14</logback.version>
     </properties>
